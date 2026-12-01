@@ -19,6 +19,10 @@ molot-regular.ttf:
 	tmp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$$tmp"' EXIT
 	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@
+	if ! test -s "$$tmp"; then
+		echo "Downloaded font $@ is empty" >&2
+		exit 1
+	fi
 	mv "$$tmp" "$@"
 
 brand-book.pdf: brand-book.tex molot-regular.ttf .latexmkrc
