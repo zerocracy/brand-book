@@ -19,13 +19,14 @@ test-download:
 	bash test-font-download.sh Makefile
 
 molot-regular.ttf:
-	tmp=$$(mktemp "$@.XXXXXX")
-	trap 'rm -f "$$tmp"' EXIT
-	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@
-	if ! test -s "$$tmp"; then
-		echo "Downloaded font $@ is empty" >&2
-		exit 1
-	fi
+	set -e; \
+	tmp=$$(mktemp "$@.XXXXXX"); \
+	trap 'rm -f "$$tmp"' EXIT; \
+	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@; \
+	if ! test -s "$$tmp"; then \
+		echo "Downloaded font $@ is empty" >&2; \
+		exit 1; \
+	fi; \
 	mv "$$tmp" "$@"
 
 logo.svg: FORCE
