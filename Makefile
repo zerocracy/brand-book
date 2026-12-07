@@ -16,9 +16,10 @@ test-download:
 	bash test-font-download.sh Makefile
 
 molot-regular.ttf:
-	tmp=$$(mktemp "$@.XXXXXX")
-	trap 'rm -f "$$tmp"' EXIT
-	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@
+	set -e; \
+	tmp=$$(mktemp "$@.XXXXXX"); \
+	trap 'rm -f "$$tmp"' EXIT; \
+	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@; \
 	mv "$$tmp" "$@"
 
 brand-book.pdf: brand-book.tex molot-regular.ttf .latexmkrc
