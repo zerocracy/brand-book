@@ -45,9 +45,10 @@
 \newcommand\header[1]{{\scshape\LARGE\textcolor{red}{#1:}\\[1em]\par}}
 \newcommand\intro{\rmfamily\normalsize\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
+  \convertcolorspec{named}{#1}{HTML}\swatchhex
   \tikz{
     \node[fill=#1, minimum width=2em, minimum height=3em] (p) {};
-    \node[font={\small}, anchor=north] (hex) at (p.south) {\parbox{4em}{\centering #1 \\ hex}};}}
+    \node[font={\small}, anchor=north] (hex) at (p.south) {\parbox{4em}{\centering #1 \\ \#\swatchhex}};}}
 
 \begin{document}
 
