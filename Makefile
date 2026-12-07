@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 .SHELLFLAGS=-e -o pipefail -c
+.DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
 .PHONY: all test test-download clean
@@ -9,6 +10,7 @@ SHELL=bash
 all: brand-book.pdf
 
 test: test-download brand-book.pdf
+	bash test-pdf-retry.sh
 	texsc brand-book.tex
 	texqc brand-book
 
