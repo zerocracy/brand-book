@@ -42,7 +42,10 @@
 
 \pagecolor{steel}
 
-\newcommand\header[1]{{\scshape\LARGE\textcolor{red}{#1:}\\[1em]\par}}
+% PT Sans has no small-cap face. Set the initial at the heading size and
+% the remaining capitals one size smaller, using the same brand font.
+\def\headingcaps#1#2\endcaps{#1{\Large\MakeUppercase{#2}}}
+\newcommand\header[1]{{\LARGE\textcolor{red}{\vphantom{#1}\headingcaps#1\endcaps:}\\[1em]\par}}
 \newcommand\intro{\rmfamily\normalsize\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
   \tikz{
