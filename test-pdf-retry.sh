@@ -24,10 +24,10 @@ printf "complete\n" > "$output"
 LATEXMK
 chmod +x bin/latexmk
 touch molot-regular.ttf .latexmkrc
-touch brand-book.tex
-if FAIL_LATEX=1 make --no-print-directory brand-book.pdf; then
+touch brand-book.tex logo.svg palette.tex
+if FAIL_LATEX=1 make --no-print-directory -o logo.svg -o palette.tex brand-book.pdf; then
   echo 'Expected the interrupted PDF build to fail' >&2
   exit 1
 fi
-make --no-print-directory brand-book.pdf
+make --no-print-directory -o logo.svg -o palette.tex brand-book.pdf
 test "$(cat brand-book.pdf)" = complete
