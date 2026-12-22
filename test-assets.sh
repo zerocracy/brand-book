@@ -6,7 +6,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
 fixture=$(mktemp -d)
 trap 'rm -rf "${fixture}"' EXIT
-cp "${root}/Makefile" "${fixture}/Makefile"
+cp "${root}/Makefile" "${root}/palette.awk" "${fixture}/"
 mkdir "${fixture}/bin"
 cat > "${fixture}/bin/wget" <<'WGET'
 #!/usr/bin/env bash
@@ -58,14 +58,14 @@ check_pdfs() {
 printf 'old logo' > logo.svg
 printf '.steel{color:#010203}\n' > palette.css
 printf '\\definecolor{steel}{HTML}{010203}\n' > palette.tex
-touch -t 200001010000 logo.svg palette.css palette.tex molot-regular.ttf Makefile
+touch -t 200001010000 logo.svg palette.css palette.tex molot-regular.ttf Makefile palette.awk
 for pdf in "${pdfs[@]}"; do
     touch -t 200001010000 "${pdf%.pdf}.tex"
     printf 'old PDF' > "${pdf}"
     touch -t 200001010001 "${pdf}"
 done
 printf 'first remote logo' > "${REMOTE}/logo.svg"
-printf '.steel{color:#A1b2C3}\n.red{color:#112233}\n' > "${REMOTE}/palette.css"
+printf '.steel{color:#A1b2C3}\n.red { color: #123 }\n' > "${REMOTE}/palette.css"
 make --no-print-directory -j2 all
 cmp "${REMOTE}/logo.svg" logo.svg
 printf '\\definecolor{steel}{HTML}{A1b2C3}\n\\definecolor{red}{HTML}{112233}\n' > expected.tex
