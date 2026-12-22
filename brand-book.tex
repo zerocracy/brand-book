@@ -38,6 +38,10 @@
 
 \pagecolor{steel}
 
+\newcommand\neutral[1]{%
+  \convertcolorspec{named}{#1}{HTML}\neutralHex
+  \fcolorbox{gray}{#1}{\strut #1 \texttt{\#\neutralHex}}}
+
 \newcommand\header[1]{{\scshape\LARGE\textcolor{red}{#1:}\\[1em]\par}}
 \newcommand\intro{\rmfamily\normalsize\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
@@ -144,7 +148,14 @@
   \hatch{yellow}
   \hatch{green}
   \hatch{blue}
-  }
+  \par\vspace{1em}
+  {\large
+    \neutral{silver}
+    \neutral{platinum}
+    \neutral{white}
+    \neutral{steel}\par}
+  \vspace{.5em}
+  {\small All slides use steel as the base color.\par}}
 
 \slide{
   \header{Typography}
