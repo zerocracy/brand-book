@@ -15,6 +15,10 @@ printf 'partial-font' > "$2"
 if test "${FAIL_DOWNLOAD:-0}" = 1; then
   exit 4
 fi
+if test "${EMPTY_DOWNLOAD:-0}" = 1; then
+  : > "$2"
+  exit 0
+fi
 printf 'complete-font' > "$2"
 WGET
 chmod +x "$scratch/bin/wget"
@@ -27,6 +31,11 @@ if test -e "$scratch/build/molot-regular.ttf"; then
   echo 'FAIL: a failed download left a corrupt target; make will skip retry' >&2
   exit 1
 fi
+if EMPTY_DOWNLOAD=1 make --no-print-directory -f "$makefile" -C "$scratch/build" molot-regular.ttf; then
+  echo 'FAIL: a zero-byte response was installed as a font' >&2
+  exit 1
+fi
+test ! -e "$scratch/build/molot-regular.ttf"
 make --no-print-directory -f "$makefile" -C "$scratch/build" molot-regular.ttf
 test "$(cat "$scratch/build/molot-regular.ttf")" = 'complete-font'
 shopt -s nullglob dotglob
