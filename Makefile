@@ -32,6 +32,10 @@ logo.svg: FORCE
 	temp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$${temp}"' EXIT
 	wget --quiet -O "$${temp}" https://www.zerocracy.com/svg/logo.svg
+	if ! test -s "$${temp}"; then
+		echo "Downloaded asset $@ is empty" >&2
+		exit 1
+	fi
 	if ! cmp -s "$${temp}" "$@"; then
 		mv "$${temp}" "$@"
 	fi
@@ -40,6 +44,10 @@ palette.css: FORCE
 	temp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$${temp}"' EXIT
 	wget --quiet -O "$${temp}" https://www.zerocracy.com/css/palette.css
+	if ! test -s "$${temp}"; then
+		echo "Downloaded asset $@ is empty" >&2
+		exit 1
+	fi
 	if ! cmp -s "$${temp}" "$@"; then
 		mv "$${temp}" "$@"
 	fi
