@@ -26,6 +26,10 @@ molot-regular.ttf:
 		echo "Downloaded font $@ is empty" >&2
 		exit 1
 	fi
+	case "$$(od -An -tx1 -N4 "$$tmp" | tr -d '[:space:]')" in
+		00010000|74727565|4f54544f) ;;
+		*) echo "Unexpected font signature in $@" >&2; exit 1 ;;
+	esac
 	mv "$$tmp" "$@"
 
 logo.svg: FORCE

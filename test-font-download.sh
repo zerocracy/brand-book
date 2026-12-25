@@ -19,7 +19,11 @@ if test "${EMPTY_DOWNLOAD:-0}" = 1; then
   : > "$2"
   exit 0
 fi
-printf 'complete-font' > "$2"
+if test "${HTML_DOWNLOAD:-0}" = 1; then
+  printf '<html>maintenance</html>' > "$2"
+  exit 0
+fi
+printf '\000\001\000\000mock-font' > "$2"
 WGET
 chmod +x "$scratch/bin/wget"
 export PATH="$scratch/bin:$PATH"
@@ -36,8 +40,13 @@ if EMPTY_DOWNLOAD=1 make --no-print-directory -f "$makefile" -C "$scratch/build"
   exit 1
 fi
 test ! -e "$scratch/build/molot-regular.ttf"
+if HTML_DOWNLOAD=1 make --no-print-directory -f "$makefile" -C "$scratch/build" molot-regular.ttf; then
+  echo 'FAIL: a maintenance page was installed as a font' >&2
+  exit 1
+fi
+test ! -e "$scratch/build/molot-regular.ttf"
 make --no-print-directory -f "$makefile" -C "$scratch/build" molot-regular.ttf
-test "$(cat "$scratch/build/molot-regular.ttf")" = 'complete-font'
+printf '\000\001\000\000mock-font' | cmp - "$scratch/build/molot-regular.ttf"
 shopt -s nullglob dotglob
 files=("$scratch/build"/*)
 test "${#files[@]}" -eq 1
