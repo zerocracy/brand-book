@@ -16,14 +16,13 @@ concurrency:
 jobs:
   latexmk:
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - run: make test-download test-depends
-      - run: wget -O molot-regular.ttf https://www.yegor256.com/fonts/molot/molot-regular.ttf
+      - run: make test-download test-assets test-depends molot-regular.ttf logo.svg palette.tex
       - uses: yegor256/latexmk-action@0.20.0
         with:
-          opts: -pdf
+          opts: -pdf brand-book.tex
           debs: fonts-noto-core fonts-noto-extra fonts-paratype
           depends: DEPENDS.txt
       - uses: actions/upload-artifact@v7

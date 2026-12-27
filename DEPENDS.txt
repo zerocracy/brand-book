@@ -1,12 +1,12 @@
 hard anyfontsize
 hard booktabs
+hard catchfile
 hard csquotes
 hard fontspec
 hard geometry
 hard graphics
 hard href-ul
 hard hyperref
-hard iexec
 hard microtype
 hard pgf
 hard pgfopts
