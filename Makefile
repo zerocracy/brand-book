@@ -32,6 +32,16 @@ logo.svg: FORCE
 	temp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$${temp}"' EXIT
 	wget --quiet -O "$${temp}" https://www.zerocracy.com/svg/logo.svg
+	if ! LC_ALL=C awk -v RS='<' '
+		NR == 1 { next }
+		/^!--/ { comment = 1 }
+		comment { if (/-->/) comment = 0; next }
+		/^svg([[:space:]\/>]|$$)/ { exit 0 }
+		tolower($$0) ~ /^(!doctype[[:space:]]+html|html|head|body)([[:space:]\/>]|$$)/ { exit 1 }
+	' "$${temp}"; then
+		echo "Expected an SVG logo but received HTML" >&2
+		exit 1
+	fi
 	if ! cmp -s "$${temp}" "$@"; then
 		mv "$${temp}" "$@"
 	fi
