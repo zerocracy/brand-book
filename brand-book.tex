@@ -3,14 +3,15 @@
 
 \documentclass{article}
 \usepackage{fontspec}
-\usepackage{microtype}
+% These slides have no footnotes; avoid patching hyperref's footnote internals.
+\usepackage[nopatch=footnote]{microtype}
 \usepackage{tikz}
 \usepackage{anyfontsize}
 \usepackage{booktabs}
 \usepackage{csquotes}
 \usepackage{textcomp}
 \usepackage{href-ul}
-\usepackage{svg}
+\usepackage[notransparent]{svg}
 \usepackage{multicol}
 \usepackage{setspace}
 \usepackage[paperwidth=11in, paperheight=5in]{geometry}
@@ -38,8 +39,8 @@
 
 \pagecolor{steel}
 
-\newcommand\header[1]{{\scshape\LARGE\textcolor{red}{#1:}\\[1em]\par}}
-\newcommand\intro{\rmfamily\normalsize\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\setlength{\parindent}{1.5em}}
+\newcommand\header[1]{{\LARGE\textcolor{red}{#1:}\\[1em]\par}}
+\newcommand\intro{\rmfamily\normalsize\raggedright\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
   \convertcolorspec{named}{#1}{HTML}\swatchhex
   \tikz{

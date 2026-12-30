@@ -4,16 +4,19 @@
 .SHELLFLAGS=-e -o pipefail -c
 .ONESHELL:
 SHELL=bash
-.PHONY: all test test-download test-assets clean FORCE
+.PHONY: all test test-download test-assets test-depends clean FORCE
 
 all: brand-book.pdf
 
-test: test-download test-assets brand-book.pdf
+test: test-download test-assets test-depends brand-book.pdf
 	texsc brand-book.tex
 	texqc brand-book
 
 test-assets:
 	bash test-assets.sh
+
+test-depends:
+	bash test-depends.sh
 
 test-download:
 	bash test-font-download.sh Makefile
