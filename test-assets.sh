@@ -28,7 +28,7 @@ if [ "${FAIL_DOWNLOAD:-}" = "${asset}" ]; then
 fi
 case "${asset}" in
     logo.svg|palette.css) cp "${REMOTE}/${asset}" "${output}" ;;
-    molot-regular.ttf) printf 'test font' > "${output}" ;;
+    molot-regular.ttf) printf '\000\001\000\000mock-font' > "${output}" ;;
     *) exit 2 ;;
 esac
 WGET
