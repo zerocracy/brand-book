@@ -2,18 +2,23 @@
 # SPDX-License-Identifier: MIT
 
 .SHELLFLAGS=-e -o pipefail -c
+.DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
-.PHONY: all test test-download test-assets test-palette clean FORCE
+.PHONY: all test test-download test-assets test-depends test-palette clean FORCE
 
 all: brand-book.pdf
 
-test: test-download test-assets test-palette brand-book.pdf
+test: test-download test-assets test-depends test-palette brand-book.pdf
 	texsc brand-book.tex
 	texqc brand-book
 
 test-assets:
 	bash test-assets.sh
+	bash test-pdf-retry.sh
+
+test-depends:
+	bash test-depends.sh
 
 test-palette:
 	bash test-palette.sh
@@ -25,6 +30,10 @@ molot-regular.ttf:
 	tmp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$$tmp"' EXIT
 	wget -O "$$tmp" https://www.yegor256.com/fonts/molot/$@
+	if ! test -s "$$tmp"; then
+		echo "Downloaded font $@ is empty" >&2
+		exit 1
+	fi
 	mv "$$tmp" "$@"
 
 logo.svg: FORCE
