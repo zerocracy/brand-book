@@ -45,6 +45,10 @@
 
 \pagecolor{steel}
 
+\newcommand\neutral[1]{%
+  \convertcolorspec{named}{#1}{HTML}\neutralHex
+  \fcolorbox{gray}{#1}{\strut #1 \texttt{\#\neutralHex}}}
+
 \newcommand\header[1]{{\LARGE\textcolor{red}{#1:}\\[1em]\par}}
 \newcommand\intro{\rmfamily\normalsize\raggedright\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
@@ -154,6 +158,14 @@
   \hatch{green}
   \hatch{blue}
   \par\vspace{1em}
+  {\large
+    \neutral{silver}
+    \neutral{platinum}
+    \neutral{white}
+    \neutral{steel}\par}
+  \vspace{.5em}
+  {\small All slides use steel as the base color.\par}
+  \vspace{.5em}
   {\large\href{https://www.zerocracy.com/css/palette.css}{Open the CSS palette}}
   }
 
