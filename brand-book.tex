@@ -45,7 +45,9 @@
 
 \pagecolor{steel}
 
-\newcommand\header[1]{{\LARGE\textcolor{red}{#1:}\\[1em]\par}}
+\newcommand\header[1]{%
+  \pdfbookmark[0]{#1}{brand-#1}%
+  {\LARGE\textcolor{red}{#1:}\\[1em]\par}}
 \newcommand\intro{\rmfamily\normalsize\raggedright\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
   \convertcolorspec{named}{#1}{HTML}\swatchhex
