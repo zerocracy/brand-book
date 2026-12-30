@@ -5,11 +5,11 @@
 .DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
-.PHONY: all test test-download test-assets test-depends clean FORCE
+.PHONY: all test test-download test-assets test-depends test-clean clean FORCE
 
 all: brand-book.pdf
 
-test: test-download test-assets test-depends brand-book.pdf
+test: test-download test-assets test-depends test-clean brand-book.pdf
 	texsc brand-book.tex
 	texqc brand-book
 
@@ -22,6 +22,9 @@ test-depends:
 
 test-download:
 	bash test-font-download.sh Makefile
+
+test-clean:
+	bash test-clean.sh
 
 molot-regular.ttf:
 	tmp=$$(mktemp "$@.XXXXXX")
@@ -63,4 +66,6 @@ brand-book.pdf: brand-book.tex molot-regular.ttf .latexmkrc logo.svg palette.tex
 FORCE:
 
 clean:
-	git clean -dfX
+	rm -f -- brand-book.{aux,bbl,bcf,blg,dvi,fdb_latexmk,fls,log,out,pdf,run.xml,synctex.gz,xcp}
+	rm -f -- brand-book-blx.bib iexec.ret logo.svg palette.css palette.tex molot-regular.ttf
+	if [[ ! -L svg-inkscape ]]; then rm -f -- svg-inkscape/logo_svg-{tex.pdf,tex.pdf_tex,raw.pdf}; fi
