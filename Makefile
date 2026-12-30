@@ -2,18 +2,23 @@
 # SPDX-License-Identifier: MIT
 
 .SHELLFLAGS=-e -o pipefail -c
+.DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
-.PHONY: all test test-download test-assets test-clean clean FORCE
+.PHONY: all test test-download test-assets test-depends test-clean clean FORCE
 
 all: brand-book.pdf
 
-test: test-download test-assets test-clean brand-book.pdf
+test: test-download test-assets test-depends test-clean brand-book.pdf
 	texsc brand-book.tex
 	texqc brand-book
 
 test-assets:
 	bash test-assets.sh
+	bash test-pdf-retry.sh
+
+test-depends:
+	bash test-depends.sh
 
 test-download:
 	bash test-font-download.sh Makefile
