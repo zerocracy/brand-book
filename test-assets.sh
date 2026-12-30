@@ -26,6 +26,10 @@ if [ "${FAIL_DOWNLOAD:-}" = "${asset}" ]; then
     printf 'partial download' > "${output}"
     exit 8
 fi
+if [ "${EMPTY_DOWNLOAD:-}" = "${asset}" ]; then
+    : > "${output}"
+    exit 0
+fi
 case "${asset}" in
     logo.svg|palette.css) cp "${REMOTE}/${asset}" "${output}" ;;
     molot-regular.ttf) printf 'test font' > "${output}" ;;
@@ -99,6 +103,11 @@ test "$(wc -l < builds.txt)" -eq "$((3 * ${#pdfs[@]}))"
 for asset in logo.svg palette.css; do
     if FAIL_DOWNLOAD=${asset} make --no-print-directory all; then
         echo "A failed ${asset} download must fail the build" >&2
+        exit 1
+    fi
+    cmp "${REMOTE}/${asset}" "${asset}"
+    if EMPTY_DOWNLOAD=${asset} make --no-print-directory "${asset}"; then
+        echo "An empty ${asset} download must fail the refresh" >&2
         exit 1
     fi
     cmp "${REMOTE}/${asset}" "${asset}"
