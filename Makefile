@@ -5,11 +5,11 @@
 .DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
-.PHONY: all test test-download test-assets test-depends clean FORCE
+.PHONY: all test test-download test-assets test-depends test-palette clean FORCE
 
 all: brand-book.pdf
 
-test: test-download test-assets test-depends brand-book.pdf
+test: test-download test-assets test-depends test-palette brand-book.pdf
 	texsc brand-book.tex
 	texqc brand-book
 
@@ -19,6 +19,9 @@ test-assets:
 
 test-depends:
 	bash test-depends.sh
+
+test-palette:
+	bash test-palette.sh
 
 test-download:
 	bash test-font-download.sh Makefile
@@ -49,10 +52,14 @@ palette.css: FORCE
 		mv "$${temp}" "$@"
 	fi
 
-palette.tex: palette.css Makefile
+palette.tex: palette.css palette.awk Makefile
 	temp=$$(mktemp "$@.XXXXXX")
 	trap 'rm -f "$${temp}"' EXIT
-	grep -oE '\.[a-zA-Z0-9_-]+\{color:.[0-9a-fA-F]+' < "$<" | sed -E 's/\.([a-zA-Z0-9_-]+)\{color:.([0-9a-fA-F]+)/\\definecolor{\1}{HTML}{\2}/' > "$${temp}"
+	awk -f palette.awk "$<" > "$${temp}"
+	if [ ! -s "$${temp}" ]; then
+		echo "No color definitions found in $<" >&2
+		exit 1
+	fi
 	if ! cmp -s "$${temp}" "$@"; then
 		mv "$${temp}" "$@"
 	fi
