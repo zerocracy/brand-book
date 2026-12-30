@@ -91,10 +91,26 @@ printf '\\definecolor{steel}{HTML}{445566}\n' > expected.tex
 cmp expected.tex palette.tex
 check_pdfs
 test "$(wc -l < builds.txt)" -eq "$((2 * ${#pdfs[@]}))"
-printf 'updated remote logo' > "${REMOTE}/logo.svg"
+printf '%s\n' '<?xml version="1.0"?><!-- <html> --><svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>' > "${REMOTE}/logo.svg"
 make --no-print-directory all
 check_pdfs
 test "$(wc -l < builds.txt)" -eq "$((3 * ${#pdfs[@]}))"
+
+cp logo.svg good.svg
+touch -r logo.svg logo.timestamp
+for page in '<!-- <svg/> --><!doctype html><html>Not Found</html>' '<HTML lang="en"><svg/></HTML>' '<body>Unavailable</body>' '<head><title>Moved</title></head>'; do
+    printf '%s\n' "$page" > "${REMOTE}/logo.svg"
+    if make --no-print-directory logo.svg; then
+        echo 'An HTML response must fail the logo refresh' >&2
+        exit 1
+    fi
+    cmp good.svg logo.svg
+    test ! logo.svg -nt logo.timestamp
+    test ! logo.timestamp -nt logo.svg
+    test -z "$(find . -name 'logo.svg.??????' -print)"
+    check_pdfs
+done
+cp good.svg "${REMOTE}/logo.svg"
 
 for asset in logo.svg palette.css; do
     if FAIL_DOWNLOAD=${asset} make --no-print-directory all; then
