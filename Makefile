@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 .SHELLFLAGS=-e -o pipefail -c
+.DELETE_ON_ERROR:
 .ONESHELL:
 SHELL=bash
 .PHONY: all test test-download test-assets test-depends clean FORCE
@@ -14,6 +15,7 @@ test: test-download test-assets test-depends brand-book.pdf
 
 test-assets:
 	bash test-assets.sh
+	bash test-pdf-retry.sh
 
 test-depends:
 	bash test-depends.sh
