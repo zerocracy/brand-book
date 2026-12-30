@@ -3,24 +3,27 @@
 
 \documentclass{article}
 \usepackage{fontspec}
-\usepackage{microtype}
+% These slides have no footnotes; avoid patching hyperref's footnote internals.
+\usepackage[nopatch=footnote]{microtype}
 \usepackage{tikz}
 \usepackage{anyfontsize}
 \usepackage{booktabs}
 \usepackage{csquotes}
 \usepackage{textcomp}
-\usepackage{iexec}
-  \iexec[quiet,log]{wget -nc --quiet https://www.zerocracy.com/svg/logo.svg}
 \usepackage{href-ul}
-\usepackage{svg}
+\usepackage[notransparent]{svg}
 \usepackage{multicol}
 \usepackage{setspace}
 \usepackage[paperwidth=11in, paperheight=5in]{geometry}
 \usepackage{hyperref}
-  \hypersetup{colorlinks=true,allcolors=blue}
+  \hypersetup{
+    colorlinks=true,
+    allcolors=blue,
+    pdftitle={Zerocracy Brand Book},
+    pdflang={en},
+    pdfdisplaydoctitle=true
+  }
 \usepackage{xcolor}
-  \iexec[quiet,log]{wget --quiet --no-clobber https://www.zerocracy.com/css/palette.css}
-  \iexec{grep -oE '\\.[a-zA-Z0-9_-]+\\\{color:.[0-9a-fA-F]+' < palette.css | sed -E 's/\\.([a-zA-Z0-9_-]+)\\\{color:.([0-9a-fA-F]+)/\\\\definecolor\{\\1\}\{HTML\}\{\\2\}/' > palette.tex}
   \input{palette.tex}
 \usepackage{graphicx}
   \newfontfamily\molotFont{Molot}[
@@ -46,12 +49,13 @@
   \convertcolorspec{named}{#1}{HTML}\neutralHex
   \fcolorbox{gray}{#1}{\strut #1 \texttt{\#\neutralHex}}}
 
-\newcommand\header[1]{{\scshape\LARGE\textcolor{red}{#1:}\\[1em]\par}}
-\newcommand\intro{\rmfamily\normalsize\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\setlength{\parindent}{1.5em}}
+\newcommand\header[1]{{\LARGE\textcolor{red}{#1:}\\[1em]\par}}
+\newcommand\intro{\rmfamily\normalsize\raggedright\setlength{\parindent}{1.5em}}
 \newcommand\hatch[1]{
+  \convertcolorspec{named}{#1}{HTML}\swatchhex
   \tikz{
     \node[fill=#1, minimum width=2em, minimum height=3em] (p) {};
-    \node[font={\small}, anchor=north] (hex) at (p.south) {\parbox{4em}{\centering #1 \\ hex}};}}
+    \node[font={\small}, anchor=north] (hex) at (p.south) {\parbox{4em}{\centering #1 \\ \#\swatchhex}};}}
 
 \begin{document}
 
@@ -138,7 +142,9 @@
 \slide{
   \header{Logo}
   \par
-  \includesvg[width=6em]{logo.svg}}
+  \includesvg[width=6em]{logo.svg}\par
+  \vspace{1em}
+  {\large\href{https://www.zerocracy.com/svg/logo.svg}{Download the vector logo (SVG)}}}
 
 \slide{
   \header{Colors}
@@ -158,7 +164,10 @@
     \neutral{white}
     \neutral{steel}\par}
   \vspace{.5em}
-  {\small All slides use steel as the base color.\par}}
+  {\small All slides use steel as the base color.\par}
+  \vspace{.5em}
+  {\large\href{https://www.zerocracy.com/css/palette.css}{Open the CSS palette}}
+  }
 
 \slide{
   \header{Typography}
